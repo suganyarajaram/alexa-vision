@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexa Reimagined - A Product Vision by Suganya</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #2563EB;
+  --blue-light: #EFF6FF;
+  --blue-mid: #BFDBFE;
+  --teal: #0D9488;
+  --teal-light: #F0FDFA;
+  --amber: #D97706;
+  --amber-light: #FFFBEB;
+  --red: #DC2626;
+  --red-light: #FEF2F2;
+  --green: #16A34A;
+  --green-light: #F0FDF4;
+  --gray-50: #F8FAFC;
+  --gray-100: #F1F5F9;
+  --gray-200: #E2E8F0;
+  --gray-300: #CBD5E1;
+  --gray-400: #94A3B8;
+  --gray-500: #64748B;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1E293B;
+  --gray-900: #0F172A;
+  --white: #FFFFFF;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: var(--gray-50); color: var(--gray-800); line-height: 1.6; }
+.page { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+h1 { font-family: 'Playfair Display', serif; font-size: 42px; line-height: 1.2; color: var(--gray-900); }
+h2 { font-size: 22px; font-weight: 600; color: var(--gray-900); margin-bottom: 20px; }
+h3 { font-size: 16px; font-weight: 600; color: var(--gray-800); }
+p { font-size: 15px; color: var(--gray-600); line-height: 1.7; }
+.section { margin-bottom: 64px; }
+.hero { background: linear-gradient(135deg, #EFF6FF 0%, #F0FDFA 100%); border-radius: 20px; padding: 48px; margin-bottom: 64px; border: 1px solid var(--blue-mid); }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; background: var(--blue); color: white; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; margin-bottom: 20px; }
+.hero h1 { margin-bottom: 16px; }
+.hero-sub { font-size: 17px; color: var(--gray-600); max-width: 600px; margin-bottom: 28px; line-height: 1.7; }
+.hero-meta { display: flex; gap: 24px; flex-wrap: wrap; }
+.hero-meta-item { display: flex; flex-direction: column; gap: 2px; }
+.hero-meta-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-400); font-weight: 500; }
+.hero-meta-value { font-size: 14px; font-weight: 600; color: var(--gray-700); }
+.section-label { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 10px; }
+.section-label span { width: 20px; height: 2px; background: var(--blue); display: inline-block; }
+.card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200); padding: 24px; box-shadow: var(--shadow); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.stat-card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200); padding: 20px 24px; }
+.stat-number { font-size: 32px; font-weight: 700; color: var(--blue); line-height: 1; margin-bottom: 4px; }
+.stat-label { font-size: 13px; color: var(--gray-500); }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--gray-200); box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; background: var(--white); font-size: 13px; }
+thead { background: var(--gray-50); }
+th { padding: 12px 16px; text-align: left; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-500); border-bottom: 1px solid var(--gray-200); }
+td { padding: 12px 16px; border-bottom: 1px solid var(--gray-100); color: var(--gray-700); vertical-align: top; line-height: 1.5; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--gray-50); }
+.trust-critical { background: #FEE2E2; color: #991B1B; font-weight: 600; padding: 3px 8px; border-radius: 20px; font-size: 12px; white-space: nowrap; }
+.trust-high { background: #FEF3C7; color: #92400E; font-weight: 600; padding: 3px 8px; border-radius: 20px; font-size: 12px; white-space: nowrap; }
+.trust-medium { background: #FEF9C3; color: #713F12; font-weight: 600; padding: 3px 8px; border-radius: 20px; font-size: 12px; white-space: nowrap; }
+.icon-pass { color: #16A34A; font-size: 16px; }
+.icon-fail { color: #DC2626; font-size: 16px; }
+.icon-partial { color: #D97706; font-size: 16px; }
+.icon-win { color: #2563EB; font-size: 16px; font-weight: 700; }
+.journey { display: flex; overflow-x: auto; padding-bottom: 8px; align-items: flex-start; }
+.journey-step { flex: 1; min-width: 140px; text-align: center; }
+.journey-connector { height: 2px; background: var(--gray-200); flex: 1; margin-top: 28px; min-width: 20px; }
+.journey-connector.active { background: var(--blue-mid); }
+.journey-icon { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; border: 2px solid; }
+.j-high { background: #F0FDF4; border-color: #86EFAC; }
+.j-med { background: #FFFBEB; border-color: #FCD34D; }
+.j-low { background: #FEF2F2; border-color: #FCA5A5; }
+.j-zero { background: #FEF2F2; border-color: #EF4444; }
+.j-rebuild { background: #EFF6FF; border-color: #93C5FD; }
+.journey-title { font-size: 12px; font-weight: 600; color: var(--gray-700); margin-bottom: 4px; }
+.journey-desc { font-size: 11px; color: var(--gray-500); line-height: 1.4; padding: 0 8px; }
+.journey-score { font-size: 11px; font-weight: 700; margin-top: 6px; }
+.bet-card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200); padding: 24px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.bet-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px; }
+.bet-number { width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: white; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.bet-title { font-size: 17px; font-weight: 600; color: var(--gray-900); margin-bottom: 2px; }
+.bet-subtitle { font-size: 13px; color: var(--gray-500); }
+.bet-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.before-box { background: #FEF2F2; border: 1px solid #FCA5A5; border-radius: var(--radius-sm); padding: 14px; }
+.after-box { background: #F0FDF4; border: 1px solid #86EFAC; border-radius: var(--radius-sm); padding: 14px; }
+.box-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.before-box .box-label { color: #DC2626; }
+.after-box .box-label { color: #16A34A; }
+.box-text { font-size: 13px; color: var(--gray-700); line-height: 1.5; font-style: italic; }
+.bet-metric { display: flex; align-items: center; gap: 8px; margin-top: 14px; background: var(--blue-light); border-radius: var(--radius-sm); padding: 10px 14px; }
+.bet-metric-label { font-size: 12px; color: var(--gray-500); margin-right: 4px; }
+.bet-metric-value { font-size: 12px; font-weight: 600; color: var(--blue); }
+.persona-card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200); padding: 28px; box-shadow: var(--shadow); display: flex; gap: 24px; align-items: flex-start; }
+.persona-avatar { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #FEF3C7, #FDE68A); display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
+.persona-name { font-size: 20px; font-weight: 700; color: var(--gray-900); margin-bottom: 2px; }
+.persona-sub { font-size: 13px; color: var(--gray-500); margin-bottom: 12px; }
+.attempt { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+.attempt-dot { width: 20px; height: 20px; border-radius: 50%; background: #FEE2E2; color: #DC2626; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.attempt-text { font-size: 13px; color: var(--gray-600); line-height: 1.5; }
+.lang-bars { display: flex; flex-direction: column; gap: 10px; }
+.lang-bar-row { display: flex; align-items: center; gap: 12px; }
+.lang-name { font-size: 13px; font-weight: 500; color: var(--gray-700); width: 80px; flex-shrink: 0; }
+.lang-bar-wrap { flex: 1; background: var(--gray-100); border-radius: 4px; height: 28px; overflow: hidden; }
+.lang-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 10px; }
+.lang-bar-text { font-size: 12px; font-weight: 600; color: white; }
+.lang-support { font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 500; flex-shrink: 0; }
+.support-none { background: #FEE2E2; color: #DC2626; }
+.support-partial { background: #FEF3C7; color: #92400E; }
+.roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.phase-card { border-radius: var(--radius); padding: 24px; border: 1px solid; }
+.phase-1 { background: #EFF6FF; border-color: #BFDBFE; }
+.phase-2 { background: #F0FDFA; border-color: #99F6E4; }
+.phase-3 { background: #FDF4FF; border-color: #E9D5FF; }
+.phase-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 20px; display: inline-block; margin-bottom: 12px; }
+.phase-1 .phase-badge { background: #2563EB; color: white; }
+.phase-2 .phase-badge { background: #0D9488; color: white; }
+.phase-3 .phase-badge { background: #7C3AED; color: white; }
+.phase-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: var(--gray-900); }
+.phase-months { font-size: 12px; color: var(--gray-500); margin-bottom: 14px; }
+.phase-items { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.phase-items li { font-size: 12px; color: var(--gray-700); display: flex; gap: 6px; line-height: 1.4; }
+.phase-items li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.phase-1 .phase-items li::before { background: #2563EB; }
+.phase-2 .phase-items li::before { background: #0D9488; }
+.phase-3 .phase-items li::before { background: #7C3AED; }
+.phase-metric { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.08); font-size: 12px; color: var(--gray-600); font-style: italic; }
+.metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.metric-card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200); padding: 18px; }
+.metric-name { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-400); font-weight: 600; margin-bottom: 10px; }
+.metric-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.metric-label { font-size: 11px; color: var(--gray-500); }
+.metric-val { font-size: 13px; font-weight: 600; }
+.metric-baseline { color: var(--red); }
+.metric-target { color: var(--green); }
+.metric-bar-wrap { height: 6px; background: var(--gray-100); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+.metric-bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--blue), var(--teal)); }
+.risk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.risk-card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200); padding: 20px; }
+.risk-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.risk-icon { font-size: 24px; }
+.risk-name { font-size: 14px; font-weight: 600; color: var(--gray-900); }
+.risk-pills { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.pill { font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 500; }
+.pill-high { background: #FEE2E2; color: #991B1B; }
+.pill-med { background: #FEF3C7; color: #92400E; }
+.pill-critical { background: #FEE2E2; color: #991B1B; font-weight: 700; }
+.risk-mitigation { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
+.risk-mitigation-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--green); font-weight: 700; margin-bottom: 3px; }
+.anti-grid { display: flex; flex-direction: column; gap: 10px; }
+.anti-row { display: flex; gap: 16px; align-items: flex-start; background: var(--white); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); padding: 14px 18px; }
+.anti-x { width: 28px; height: 28px; border-radius: 50%; background: #FEE2E2; color: #DC2626; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.anti-feature { font-size: 14px; font-weight: 600; color: var(--gray-800); margin-bottom: 2px; }
+.anti-reason { font-size: 13px; color: var(--gray-500); }
+.press-card { background: var(--white); border-radius: var(--radius); border: 2px solid var(--blue-mid); padding: 36px; box-shadow: var(--shadow-md); }
+.press-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-400); font-weight: 700; margin-bottom: 6px; }
+.press-date { font-size: 12px; color: var(--gray-500); margin-bottom: 20px; }
+.press-headline { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--gray-900); line-height: 1.3; margin-bottom: 16px; }
+.press-body p { font-size: 14px; color: var(--gray-600); line-height: 1.8; margin-bottom: 12px; }
+.pr-stamp { display: inline-block; border: 2px solid var(--blue); color: var(--blue); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 4px; margin-bottom: 16px; }
+.advantage-grid { display: flex; flex-direction: column; gap: 12px; }
+.advantage-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: var(--white); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); padding: 16px 20px; }
+.advantage-left { font-size: 14px; font-weight: 600; color: var(--gray-800); display: flex; align-items: flex-start; gap: 10px; }
+.advantage-icon { font-size: 20px; flex-shrink: 0; }
+.advantage-right { font-size: 13px; color: var(--gray-600); line-height: 1.5; border-left: 2px solid var(--blue-mid); padding-left: 16px; }
+.days-grid { display: flex; flex-direction: column; gap: 12px; }
+.day-row { display: flex; gap: 16px; align-items: flex-start; }
+.day-badge { font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; flex-shrink: 0; min-width: 100px; text-align: center; }
+.day-1 { background: #EFF6FF; color: #1D4ED8; }
+.day-2 { background: #F0FDFA; color: #0F766E; }
+.day-3 { background: #FFF7ED; color: #C2410C; }
+.day-4 { background: #FDF4FF; color: #7E22CE; }
+.day-content { font-size: 13px; color: var(--gray-700); line-height: 1.6; padding-top: 3px; }
+.day-content strong { color: var(--gray-900); font-weight: 600; }
+.closing { background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%); border-radius: 20px; padding: 48px; text-align: center; margin-top: 64px; }
+.closing h2 { color: white; font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 20px; }
+.closing p { color: #94A3B8; font-size: 16px; line-height: 1.8; max-width: 640px; margin: 0 auto 16px; }
+.closing p strong { color: white; }
+.divider { height: 1px; background: var(--gray-200); margin: 48px 0; }
+.quote-block { background: var(--blue-light); border-left: 4px solid var(--blue); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 16px 20px; margin: 16px 0; }
+.quote-block p { color: var(--blue); font-size: 15px; font-style: italic; font-weight: 500; }
+.ab-note { background: var(--blue-light); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; color: var(--blue); margin-bottom: 16px; }
+
+/* Prototype */
+.proto-wrap { background: var(--white); border-radius: var(--radius); border: 2px solid var(--blue-mid); overflow: hidden; box-shadow: var(--shadow-md); }
+.proto-header { background: linear-gradient(135deg, #EFF6FF, #F0FDFA); padding: 16px 20px; border-bottom: 1px solid var(--blue-mid); display: flex; align-items: center; gap: 12px; }
+.proto-orb { width: 32px; height: 32px; border-radius: 50%; background: #2563EB; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; font-weight: 700; flex-shrink: 0; }
+.proto-title { font-size: 15px; font-weight: 600; color: var(--gray-900); }
+.proto-sub { font-size: 11px; color: var(--gray-500); }
+.proto-badge { margin-left: auto; background: var(--blue); color: white; border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
+.proto-body { display: flex; height: 460px; }
+.proto-sidebar { width: 190px; background: var(--gray-50); border-right: 1px solid var(--gray-200); padding: 12px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; flex-shrink: 0; }
+.psb-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gray-400); margin-bottom: 6px; }
+.psb-item { font-size: 12px; color: var(--gray-600); padding: 4px 0; border-bottom: 1px solid var(--gray-200); display: flex; gap: 6px; align-items: flex-start; }
+.psb-item:last-child { border-bottom: none; }
+.psb-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink: 0; margin-top: 4px; }
+.psb-time { font-size: 10px; color: var(--blue); margin-top: 2px; }
+.psb-empty { font-size: 11px; color: var(--gray-400); text-align: center; padding: 4px 0; }
+.proto-chat { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.proto-msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.proto-msgs::-webkit-scrollbar { width: 3px; }
+.proto-msgs::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 2px; }
+.pmsg { display: flex; gap: 7px; max-width: 90%; }
+.pmsg.user { align-self: flex-end; flex-direction: row-reverse; }
+.pmsg.bot { align-self: flex-start; }
+.pavatar { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; }
+.pmsg.bot .pavatar { background: #2563EB; color: white; }
+.pmsg.user .pavatar { background: var(--gray-200); color: var(--gray-600); }
+.pbubble { padding: 8px 12px; border-radius: 13px; font-size: 13px; line-height: 1.5; }
+.pmsg.bot .pbubble { background: var(--gray-100); border: 1px solid var(--gray-200); border-bottom-left-radius: 3px; color: var(--gray-800); }
+.pmsg.user .pbubble { background: #2563EB; color: white; border-bottom-right-radius: 3px; }
+.pcmp-old { display: inline-block; background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; border-radius: 6px; padding: 2px 7px; font-size: 11px; margin-bottom: 4px; }
+.pcmp-new { display: inline-block; background: #F0FDF4; color: #166534; border: 1px solid #86EFAC; border-radius: 6px; padding: 2px 7px; font-size: 11px; margin-bottom: 4px; }
+.ptyping { display: flex; gap: 4px; align-items: center; }
+.ptyping span { width: 6px; height: 6px; border-radius: 50%; background: var(--gray-400); animation: blink 1.2s infinite; }
+.ptyping span:nth-child(2) { animation-delay: .2s; }
+.ptyping span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%,80%,100%{opacity:.3}40%{opacity:1} }
+.proto-input-area { padding: 10px 14px; background: var(--white); border-top: 1px solid var(--gray-200); }
+.proto-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
+.proto-chip { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 14px; padding: 4px 10px; font-size: 11px; color: var(--gray-600); cursor: pointer; transition: all .15s; white-space: nowrap; }
+.proto-chip:hover { border-color: #93C5FD; color: var(--blue); background: var(--blue-light); }
+.proto-input-row { display: flex; gap: 7px; align-items: center; }
+.proto-input-row textarea { flex: 1; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 18px; padding: 7px 13px; font-size: 13px; color: var(--gray-800); outline: none; resize: none; height: 34px; font-family: inherit; max-height: 80px; }
+.proto-input-row textarea:focus { border-color: #93C5FD; background: white; }
+.proto-send { width: 34px; height: 34px; border-radius: 50%; background: #2563EB; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.proto-send:hover { background: #1D4ED8; }
+.proto-send svg { width: 14px; height: 14px; fill: white; }
+.proto-welcome { text-align: center; padding: 20px; color: var(--gray-500); font-size: 13px; line-height: 1.7; }
+.proto-welcome strong { color: var(--gray-700); display: block; font-size: 14px; margin-bottom: 5px; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 28px; }
+  .hero { padding: 28px; }
+  .bet-comparison { grid-template-columns: 1fr; }
+  .roadmap { grid-template-columns: 1fr; }
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .risk-grid { grid-template-columns: 1fr; }
+  .advantage-row { grid-template-columns: 1fr; }
+  .proto-body { flex-direction: column; height: auto; }
+  .proto-sidebar { width: 100%; height: 140px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">&#127897; Product Vision Document</div>
+  <h1>Alexa Reimagined</h1>
+  <p class="hero-sub">I spent one day testing Alexa in India. I found it played Tamil songs when asked to speak Tamil. I found it forgot a reminder set 5 minutes earlier. Then I built a working prototype showing what generative AI should do instead.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span class="hero-meta-label">Author</span><span class="hero-meta-value">Suganya</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-label">Role Target</span><span class="hero-meta-value">Senior PM, Alexa Productivity</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-label">Research Method</span><span class="hero-meta-value">Hands-on device testing</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-label">Time Taken</span><span class="hero-meta-value">One day</span></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-number">600M</div><div class="stat-label">Alexa devices worldwide</div></div>
+  <div class="stat-card"><div class="stat-number">100M</div><div class="stat-label">Daily timers handled</div></div>
+  <div class="stat-card"><div class="stat-number">1.1B</div><div class="stat-label">Indian language speakers unserved</div></div>
+  <div class="stat-card"><div class="stat-number">12</div><div class="stat-label">Failures found in one day</div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PROTOTYPE -->
+<div class="section">
+  <div class="section-label"><span></span>Live Prototype</div>
+  <h2>The AI Alexa I Built Before Applying</h2>
+  <p style="margin-bottom:20px">This prototype fixes the exact failures I found during testing. Try the suggestions below to see before vs after comparisons in real time.</p>
+  <div class="proto-wrap">
+    <div class="proto-header">
+      <div class="proto-orb">A</div>
+      <div>
+        <div class="proto-title">Alexa AI, Generative Productivity</div>
+        <div class="proto-sub">Built by Suganya to demonstrate the vision</div>
+      </div>
+      <div class="proto-badge">Gen AI Demo</div>
+    </div>
+    <div class="proto-body">
+      <div class="proto-sidebar">
+        <div>
+          <div class="psb-title">Shopping List</div>
+          <div id="p-sl"><div class="psb-empty">Nothing yet</div></div>
+        </div>
+        <div>
+          <div class="psb-title">Reminders</div>
+          <div id="p-rl"><div class="psb-empty">No reminders</div></div>
+        </div>
+        <div>
+          <div class="psb-title">Today</div>
+          <div class="psb-item"><div><div>Stand-up</div><div class="psb-time">9:00 AM</div></div></div>
+          <div class="psb-item"><div><div>Interview prep</div><div class="psb-time">11:00 AM</div></div></div>
+          <div class="psb-item"><div><div>Doctor appt</div><div class="psb-time">3:00 PM</div></div></div>
+        </div>
+      </div>
+      <div class="proto-chat">
+        <div class="proto-msgs" id="p-msgs">
+          <div class="proto-welcome">
+            <strong>Hi, I am Alexa reimagined</strong>
+            This shows what generative AI Alexa should feel like. Try a suggestion below to see the before vs after.
+          </div>
+        </div>
+        <div class="proto-input-area">
+          <div class="proto-chips">
+            <div class="proto-chip" onclick="pUse(this)">Add ingredients for paneer butter masala</div>
+            <div class="proto-chip" onclick="pUse(this)">Remind me before my Sunday 3pm doctor appointment</div>
+            <div class="proto-chip" onclick="pUse(this)">Help me plan my morning, interview at 11am</div>
+            <div class="proto-chip" onclick="pUse(this)">What is on my calendar today?</div>
+          </div>
+          <div class="proto-input-row">
+            <textarea id="p-inp" placeholder="Ask Alexa anything..." onkeydown="pKey(event)" oninput="pResize(this)"></textarea>
+            <button class="proto-send" onclick="pSend()"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22 11 13 2 9l20-7z"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- RESEARCH -->
+<div class="section">
+  <div class="section-label"><span></span>Research</div>
+  <h2>One Day, Real Device, No Scripts</h2>
+  <div class="card-grid" style="margin-top:4px">
+    <div class="card">
+      <div style="font-size:24px;margin-bottom:10px">&#127774;</div>
+      <h3 style="margin-bottom:6px">Morning: Siri Testing</h3>
+      <p style="font-size:13px">Added items to shopping list, switched tasks mid-conversation, tested wake word dependency, asked for a reminder. Found 4 failures in 20 minutes.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:24px;margin-bottom:10px">&#127761;</div>
+      <h3 style="margin-bottom:6px">Afternoon: Alexa Device</h3>
+      <p style="font-size:13px">Ingredients, reminders, morning planning, dinner suggestions, multi-turn context, reminder count. Found 6 failures including the data integrity bug.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:24px;margin-bottom:10px">&#127763;</div>
+      <h3 style="margin-bottom:6px">Evening: Language Testing</h3>
+      <p style="font-size:13px">Timezone math, English Tamil request, Tamil language Tamil request. Found the most important failure: Alexa played Tamil songs when asked to speak Tamil.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- OBSERVATIONS -->
+<div class="section">
+  <div class="section-label"><span></span>Findings</div>
+  <h2>12 Observations With Trust Impact</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>What I Asked</th><th>What Happened</th><th>What Should Have Happened</th><th>Trust Score</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Add milk to shopping list (Siri)</td><td>No default list, asked permission first</td><td>Default list ready from day one</td><td><span class="trust-medium">6/10 broken</span></td></tr>
+        <tr><td>2</td><td>Switch from list to timer</td><td>Stayed stuck on previous task</td><td>Detect intent change naturally</td><td><span class="trust-high">7/10 broken</span></td></tr>
+        <tr><td>3</td><td>Follow up without wake word</td><td>Had to say Hey Siri again</td><td>Maintain active session</td><td><span class="trust-medium">6/10 broken</span></td></tr>
+        <tr><td>4</td><td>Set a reminder (Siri)</td><td>Added it to shopping list</td><td>Correctly classify reminder intent</td><td><span class="trust-high">9/10 broken</span></td></tr>
+        <tr><td>5</td><td>Add ingredients for paneer butter masala</td><td>Added dish name as one item</td><td>Decompose into full ingredient list</td><td><span class="trust-high">8/10 broken</span></td></tr>
+        <tr><td>6</td><td>Remind me before Sunday 3pm appointment</td><td>Set reminder at 3pm</td><td>Infer 2 hours before, set 1pm</td><td><span class="trust-high">9/10 broken</span></td></tr>
+        <tr><td>7</td><td>Help me plan my morning</td><td>Just asked what time</td><td>Build full structured schedule</td><td><span class="trust-high">7/10 broken</span></td></tr>
+        <tr><td>8</td><td>What to make with what I have at home</td><td>Crashed with technical difficulties</td><td>Ask what is available, suggest options</td><td><span class="trust-high">8/10 broken</span></td></tr>
+        <tr><td>9</td><td>Set reminder, immediately added context</td><td>Interrupted before I finished</td><td>Wait for natural pause, hold context</td><td><span class="trust-high">7/10 broken</span></td></tr>
+        <tr><td>10</td><td>How many reminders do I have</td><td>Said 1, I had set 2</td><td>Accurate state always</td><td><span class="trust-critical">10/10 broken</span></td></tr>
+        <tr><td>11</td><td>5pm India, what time in UK</td><td>Sorry I do not know that</td><td>Answer basic timezone math</td><td><span class="trust-high">8/10 broken</span></td></tr>
+        <tr><td>12</td><td>Speak Tamil, said in Tamil</td><td>Played Tamil songs</td><td>Detect language, respond in Tamil</td><td><span class="trust-critical">10/10 broken</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="quote-block" style="margin-top:20px">
+    <p>Observation 12 is the most important. Alexa did not fail silently. It confidently did something completely wrong. That is the worst failure mode in any AI product.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMPETITIVE -->
+<div class="section">
+  <div class="section-label"><span></span>Competitive Analysis</div>
+  <h2>Alexa vs Every Other Assistant</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Capability</th><th>Current Alexa</th><th>Siri</th><th>Google Gemini</th><th>My Vision</th></tr></thead>
+      <tbody>
+        <tr><td>Intent classification</td><td><span class="icon-fail">&#10007; Poor</span></td><td><span class="icon-partial">&#9651; Average</span></td><td><span class="icon-pass">&#10003; Good</span></td><td><span class="icon-win">&#9733; Excellent</span></td></tr>
+        <tr><td>Multi-turn context</td><td><span class="icon-fail">&#10007; None</span></td><td><span class="icon-fail">&#10007; Weak</span></td><td><span class="icon-partial">&#9651; Moderate</span></td><td><span class="icon-win">&#9733; Strong</span></td></tr>
+        <tr><td>Ingredient decomposition</td><td><span class="icon-fail">&#10007; Fails</span></td><td><span class="icon-fail">&#10007; Fails</span></td><td><span class="icon-partial">&#9651; Partial</span></td><td><span class="icon-win">&#9733; Full</span></td></tr>
+        <tr><td>Smart time inference</td><td><span class="icon-fail">&#10007; None</span></td><td><span class="icon-fail">&#10007; None</span></td><td><span class="icon-fail">&#10007; None</span></td><td><span class="icon-win">&#9733; Built in</span></td></tr>
+        <tr><td>Tamil language support</td><td><span class="icon-fail">&#10007; None</span></td><td><span class="icon-partial">&#9651; Partial</span></td><td><span class="icon-partial">&#9651; Partial</span></td><td><span class="icon-win">&#9733; Full</span></td></tr>
+        <tr><td>Household memory</td><td><span class="icon-fail">&#10007; None</span></td><td><span class="icon-fail">&#10007; None</span></td><td><span class="icon-fail">&#10007; None</span></td><td><span class="icon-win">&#9733; Core feature</span></td></tr>
+        <tr><td>Failure transparency</td><td><span class="icon-fail">&#10007; None</span></td><td><span class="icon-fail">&#10007; None</span></td><td><span class="icon-fail">&#10007; None</span></td><td><span class="icon-win">&#9733; Built in</span></td></tr>
+        <tr><td>Uncertainty acknowledgment</td><td><span class="icon-fail">&#10007; Never</span></td><td><span class="icon-fail">&#10007; Never</span></td><td><span class="icon-fail">&#10007; Never</span></td><td><span class="icon-win">&#9733; Always</span></td></tr>
+        <tr><td>Timezone math</td><td><span class="icon-fail">&#10007; Fails</span></td><td><span class="icon-pass">&#10003; Works</span></td><td><span class="icon-pass">&#10003; Works</span></td><td><span class="icon-win">&#9733; Works</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PERSONA -->
+<div class="section">
+  <div class="section-label"><span></span>The User Amazon Is Losing</div>
+  <h2>Meet Kamala</h2>
+  <div class="persona-card">
+    <div class="persona-avatar">&#128575;</div>
+    <div style="flex:1">
+      <div class="persona-name">Kamala</div>
+      <div class="persona-sub">68 years old, Chennai. Her daughter bought her an Alexa 8 months ago.</div>
+      <div class="attempt"><div class="attempt-dot">1</div><div class="attempt-text">Asked it to set a reminder for her blood pressure medication. It set it at the wrong time.</div></div>
+      <div class="attempt"><div class="attempt-dot">2</div><div class="attempt-text">Asked it something in Tamil. It played songs.</div></div>
+      <div class="attempt"><div class="attempt-dot">3</div><div class="attempt-text">Asked it to call her daughter. It said it could not find that contact.</div></div>
+      <div style="margin-top:14px;background:#FEF2F2;border-radius:8px;padding:12px 16px;font-size:13px;color:#991B1B;font-weight:500">She now uses it as a Bluetooth speaker for her morning devotional songs.</div>
+      <p style="margin-top:12px;font-size:13px">Kamala did not churn. She did not return the device. She just stopped trusting it for anything that matters. There are millions of Kamalas.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- JOURNEY MAP -->
+<div class="section">
+  <div class="section-label"><span></span>User Journey</div>
+  <h2>Where Trust Enters and Where It Breaks</h2>
+  <div class="card" style="padding:28px;overflow-x:auto">
+    <div class="journey">
+      <div class="journey-step"><div class="journey-icon j-high">&#127881;</div><div class="journey-title">First Setup</div><div class="journey-desc">Buys device, sets up, first timer works perfectly</div><div class="journey-score" style="color:#16A34A">Trust: High</div></div>
+      <div class="journey-connector"></div>
+      <div class="journey-step"><div class="journey-icon j-med">&#128528;</div><div class="journey-title">First Complex Task</div><div class="journey-desc">Tries something harder. Alexa misclassifies intent.</div><div class="journey-score" style="color:#D97706">Trust: Medium</div></div>
+      <div class="journey-connector"></div>
+      <div class="journey-step"><div class="journey-icon j-low">&#128533;</div><div class="journey-title">Real Failure</div><div class="journey-desc">Relies on Alexa for something important. Fails silently.</div><div class="journey-score" style="color:#DC2626">Trust: Low</div></div>
+      <div class="journey-connector"></div>
+      <div class="journey-step"><div class="journey-icon j-zero">&#128532;</div><div class="journey-title">Abandonment</div><div class="journey-desc">Uses only for timers and music. Mentally: it is a toy.</div><div class="journey-score" style="color:#DC2626">Trust: Zero</div></div>
+      <div class="journey-connector active"></div>
+      <div class="journey-step"><div class="journey-icon j-rebuild">&#127775;</div><div class="journey-title">Recovery</div><div class="journey-desc">Gen AI admits uncertainty, speaks Tamil, follows through.</div><div class="journey-score" style="color:#2563EB">Trust: Rebuilding</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- INDIA MARKET -->
+<div class="section">
+  <div class="section-label"><span></span>Market Opportunity</div>
+  <h2>The 1.1 Billion People Alexa Cannot Speak To</h2>
+  <div class="card" style="margin-bottom:16px">
+    <div class="lang-bars">
+      <div class="lang-bar-row"><span class="lang-name">Hindi</span><div class="lang-bar-wrap"><div class="lang-bar" style="width:100%;background:#2563EB"><span class="lang-bar-text">600M speakers</span></div></div><span class="lang-support support-partial">Partial</span></div>
+      <div class="lang-bar-row"><span class="lang-name">Bengali</span><div class="lang-bar-wrap"><div class="lang-bar" style="width:17%;background:#7C3AED"><span class="lang-bar-text">100M</span></div></div><span class="lang-support support-none">None</span></div>
+      <div class="lang-bar-row"><span class="lang-name">Telugu</span><div class="lang-bar-wrap"><div class="lang-bar" style="width:16%;background:#7C3AED"><span class="lang-bar-text">95M</span></div></div><span class="lang-support support-none">None</span></div>
+      <div class="lang-bar-row"><span class="lang-name">Marathi</span><div class="lang-bar-wrap"><div class="lang-bar" style="width:16%;background:#7C3AED"><span class="lang-bar-text">95M</span></div></div><span class="lang-support support-none">None</span></div>
+      <div class="lang-bar-row"><span class="lang-name">Tamil</span><div class="lang-bar-wrap"><div class="lang-bar" style="width:13%;background:#0D9488"><span class="lang-bar-text">80M</span></div></div><span class="lang-support support-none">None</span></div>
+      <div class="lang-bar-row"><span class="lang-name">Gujarati</span><div class="lang-bar-wrap"><div class="lang-bar" style="width:9%;background:#7C3AED"><span class="lang-bar-text">55M</span></div></div><span class="lang-support support-none">None</span></div>
+      <div class="lang-bar-row"><span class="lang-name">Kannada</span><div class="lang-bar-wrap"><div class="lang-bar" style="width:8%;background:#7C3AED"><span class="lang-bar-text">45M</span></div></div><span class="lang-support support-none">None</span></div>
+      <div class="lang-bar-row"><span class="lang-name">Malayalam</span><div class="lang-bar-wrap"><div class="lang-bar" style="width:6%;background:#7C3AED"><span class="lang-bar-text">38M</span></div></div><span class="lang-support support-none">None</span></div>
+    </div>
+  </div>
+  <div class="card-grid">
+    <div class="card" style="background:var(--teal-light);border-color:#99F6E4"><div style="font-size:28px;font-weight:700;color:var(--teal);margin-bottom:4px">1.1B</div><div style="font-size:13px;color:var(--gray-600)">Total Indian language speakers Alexa cannot properly serve today</div></div>
+    <div class="card" style="background:var(--amber-light);border-color:#FCD34D"><div style="font-size:18px;font-weight:700;color:var(--amber);margin-bottom:4px">Blinkit. Zepto. Swiggy.</div><div style="font-size:13px;color:var(--gray-600)">Already trained Indian users to expect 10 minute grocery delivery. The behavior exists. The voice interface does not.</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 6 BETS -->
+<div class="section">
+  <div class="section-label"><span></span>Product Strategy</div>
+  <h2>6 Bets Nobody Else Is Making</h2>
+  <div class="bet-card">
+    <div class="bet-header"><div class="bet-number">1</div><div><div class="bet-title">Alexa Admits Uncertainty</div><div class="bet-subtitle">Confidence transparency over false confidence</div></div></div>
+    <div class="bet-comparison">
+      <div class="before-box"><div class="box-label">Old Alexa</div><div class="box-text">Sets reminder at 3pm because that is what it heard. Same confident tone whether 100% sure or 40% sure.</div></div>
+      <div class="after-box"><div class="box-label">Gen AI Alexa</div><div class="box-text">I think your appointment is at 3pm but I am not fully certain. Want me to check your calendar directly?</div></div>
+    </div>
+    <div class="bet-metric"><span class="bet-metric-label">Metric:</span><span class="bet-metric-value">User verification rate drops from 65% to 25%. Users stop second-guessing every response.</span></div>
+  </div>
+  <div class="bet-card">
+    <div class="bet-header"><div class="bet-number">2</div><div><div class="bet-title">Household Memory</div><div class="bet-subtitle">Alexa lives in a shared space. It should act like it.</div></div></div>
+    <div class="bet-comparison">
+      <div class="before-box"><div class="box-label">Old Alexa</div><div class="box-text">Husband mentions work trip Monday. Wife asks about weekend Friday. Alexa has absolutely no idea.</div></div>
+      <div class="after-box"><div class="box-label">Gen AI Alexa</div><div class="box-text">Arjun mentioned he has a work trip this weekend. You have a doctor appointment Sunday at 3pm. Looks like a quiet weekend.</div></div>
+    </div>
+    <div class="bet-metric"><span class="bet-metric-label">Metric:</span><span class="bet-metric-value">Household interaction rate. Households where more than one member actively uses Alexa daily.</span></div>
+  </div>
+  <div class="bet-card">
+    <div class="bet-header"><div class="bet-number">3</div><div><div class="bet-title">48 Hour Follow Through</div><div class="bet-subtitle">From task completion to outcome ownership</div></div></div>
+    <div class="bet-comparison">
+      <div class="before-box"><div class="box-label">Old Alexa</div><div class="box-text">Reminder set. Done. Alexa forgets the outcome completely forever.</div></div>
+      <div class="after-box"><div class="box-label">Gen AI Alexa</div><div class="box-text">Reminder fires. Alexa also says: you wanted to follow up about test results. Want me to find the doctor number? Two days later: did you manage to speak to the doctor?</div></div>
+    </div>
+    <div class="bet-metric"><span class="bet-metric-label">Metric:</span><span class="bet-metric-value">Outcome completion rate measured 48 hours after the initial request.</span></div>
+  </div>
+  <div class="bet-card">
+    <div class="bet-header"><div class="bet-number">4</div><div><div class="bet-title">Failure Transparency</div><div class="bet-subtitle">Loud failures instead of silent ones</div></div></div>
+    <div class="bet-comparison">
+      <div class="before-box"><div class="box-label">Old Alexa</div><div class="box-text">Reminder disappears. User finds out at 4pm when the meeting already started.</div></div>
+      <div class="after-box"><div class="box-label">Gen AI Alexa</div><div class="box-text">Good morning. Quick heads up. I had trouble syncing your calendar last evening. Your appointments after 6pm may not be current. Want me to refresh?</div></div>
+    </div>
+    <div class="bet-metric"><span class="bet-metric-label">Metric:</span><span class="bet-metric-value">Silent failure discovery rate. Failures user finds alone vs failures Alexa reported proactively.</span></div>
+  </div>
+  <div class="bet-card">
+    <div class="bet-header"><div class="bet-number">5</div><div><div class="bet-title">Earned Personalisation</div><div class="bet-subtitle">Learning from what you tell Alexa, not surveillance</div></div></div>
+    <div class="bet-comparison">
+      <div class="before-box"><div class="box-label">Old Alexa</div><div class="box-text">Generic suggestions every time. No memory of patterns. Users feel like strangers to their own device.</div></div>
+      <div class="after-box"><div class="box-label">Gen AI Alexa</div><div class="box-text">Every Sunday evening you ask about the week ahead. Want me to pull up your schedule automatically at 8pm on Sundays?</div></div>
+    </div>
+    <div class="bet-metric"><span class="bet-metric-label">Metric:</span><span class="bet-metric-value">Personalisation acceptance rate. How often users say yes when Alexa suggests a learned pattern.</span></div>
+  </div>
+  <div class="bet-card">
+    <div class="bet-header"><div class="bet-number">6</div><div><div class="bet-title">Family Safety Net</div><div class="bet-subtitle">Alexa as peace of mind for elderly parents living alone</div></div></div>
+    <div class="bet-comparison">
+      <div class="before-box"><div class="box-label">Old Alexa</div><div class="box-text">Nothing. Waits to be asked. Has no awareness of what is normal for this household.</div></div>
+      <div class="after-box"><div class="box-label">Gen AI Alexa</div><div class="box-text">Your mother has not interacted with Alexa since yesterday morning, unusual for her. Her last action was her blood pressure reminder. Want me to check in?</div></div>
+    </div>
+    <div class="bet-metric"><span class="bet-metric-label">Metric:</span><span class="bet-metric-value">Family account adoption. You do not switch away from an assistant keeping your parent safe.</span></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ANTI FEATURES -->
+<div class="section">
+  <div class="section-label"><span></span>Prioritisation Thinking</div>
+  <h2>What I Would NOT Build</h2>
+  <div class="anti-grid">
+    <div class="anti-row"><div class="anti-x">&#10005;</div><div><div class="anti-feature">Proactive news briefing</div><div class="anti-reason">Trust not yet rebuilt. Pushing information before earning pull requests backfires completely.</div></div></div>
+    <div class="anti-row"><div class="anti-x">&#10005;</div><div><div class="anti-feature">Smart home expansion</div><div class="anti-reason">Adding complexity before fixing the foundation makes reliability worse, not better.</div></div></div>
+    <div class="anti-row"><div class="anti-x">&#10005;</div><div><div class="anti-feature">All Indian languages at once</div><div class="anti-reason">Tamil and Hindi first. Validate the architecture before expanding to 8 languages simultaneously.</div></div></div>
+    <div class="anti-row"><div class="anti-x">&#10005;</div><div><div class="anti-feature">Full conversation memory forever</div><div class="anti-reason">Privacy risk before the consent framework is properly designed and legally cleared.</div></div></div>
+    <div class="anti-row"><div class="anti-x">&#10005;</div><div><div class="anti-feature">Alexa suggestion engine</div><div class="anti-reason">Users need to trust Alexa on commanded tasks before accepting proactive recommendations.</div></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- RISK REGISTER -->
+<div class="section">
+  <div class="section-label"><span></span>Risk Register</div>
+  <h2>What Could Go Wrong</h2>
+  <div class="risk-grid">
+    <div class="risk-card"><div class="risk-header"><div class="risk-icon">&#128274;</div><div class="risk-name">Privacy Breach</div></div><div class="risk-pills"><span class="pill pill-med">Likelihood: Medium</span><span class="pill pill-critical">Impact: Critical</span></div><div class="risk-mitigation-label">Mitigation</div><div class="risk-mitigation">Explicit consent flow for household memory. Local processing first. Family controls with clear opt in and opt out per member.</div></div>
+    <div class="risk-card"><div class="risk-header"><div class="risk-icon">&#9201;</div><div class="risk-name">LLM Latency</div></div><div class="risk-pills"><span class="pill pill-high">Likelihood: High</span><span class="pill pill-high">Impact: High</span></div><div class="risk-mitigation-label">Mitigation</div><div class="risk-mitigation">Stream instant acknowledgment while LLM processes in background. User hears response under 1 second. Tiered model architecture for simple intents.</div></div>
+    <div class="risk-card"><div class="risk-header"><div class="risk-icon">&#129302;</div><div class="risk-name">LLM Hallucination</div></div><div class="risk-pills"><span class="pill pill-med">Likelihood: Medium</span><span class="pill pill-critical">Impact: Critical</span></div><div class="risk-mitigation-label">Mitigation</div><div class="risk-mitigation">Confidence thresholds with mandatory fallback. Below threshold always triggers uncertainty acknowledgment from Bet 1.</div></div>
+    <div class="risk-card"><div class="risk-header"><div class="risk-icon">&#128683;</div><div class="risk-name">Learned Distrust</div></div><div class="risk-pills"><span class="pill pill-high">Likelihood: High</span><span class="pill pill-high">Impact: High</span></div><div class="risk-mitigation-label">Mitigation</div><div class="risk-mitigation">No big launch. Gradual rollout. Fix reliability for 90 days before marketing any new features at all.</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- TECHNICAL -->
+<div class="section">
+  <div class="section-label"><span></span>Technical Thinking</div>
+  <h2>Constraints I Would Navigate as PM</h2>
+  <div class="card-grid">
+    <div class="card"><div style="font-size:28px;margin-bottom:10px">&#9889;</div><h3 style="margin-bottom:8px">Latency</h3><p style="font-size:13px">Voice must feel under 1.5 seconds or users think Alexa did not hear them. LLMs take 2 to 4 seconds today. Fix: stream instant acknowledgment while full response processes in background.</p></div>
+    <div class="card"><div style="font-size:28px;margin-bottom:10px">&#128176;</div><h3 style="margin-bottom:8px">Cost at Scale</h3><p style="font-size:13px">600 million devices. Every LLM call has a cost. Fix: tiered architecture. Simple intents stay on lightweight models. Complex intents trigger full LLM. PM defines the threshold.</p></div>
+    <div class="card"><div style="font-size:28px;margin-bottom:10px">&#128161;</div><h3 style="margin-bottom:8px">Hallucination</h3><p style="font-size:13px">Wrong medication reminders or recipe ingredients is worse than saying sorry I do not know. Fix: confidence thresholds always trigger uncertainty acknowledgment from Bet 1.</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- A/B TESTING -->
+<div class="section">
+  <div class="section-label"><span></span>Execution Thinking</div>
+  <h2>How I Would Test Each Bet</h2>
+  <div class="ab-note">Each bet is a hypothesis. Here is how I would validate it before rolling out to 600 million devices.</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bet</th><th>Control</th><th>Variant</th><th>Success Metric</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Uncertainty acknowledgment</strong></td><td>Confident response always</td><td>I am not sure when low confidence</td><td>Verification rate drops by 30%</td></tr>
+        <tr><td><strong>Household memory</strong></td><td>No cross user context</td><td>Household context in responses</td><td>Household interaction rate increases</td></tr>
+        <tr><td><strong>48 hour follow through</strong></td><td>Task complete and forget</td><td>Outcome check after 48 hours</td><td>Outcome completion rate increases</td></tr>
+        <tr><td><strong>Failure transparency</strong></td><td>Silent failures</td><td>Morning failure report</td><td>Silent failure discovery drops</td></tr>
+        <tr><td><strong>Grocery zero friction</strong></td><td>Full confirmation flow</td><td>Single yes with pattern memory</td><td>Grocery reorder frequency 3x</td></tr>
+        <tr><td><strong>Tamil language</strong></td><td>English only responses</td><td>Tamil detection and response</td><td>Tamil speaker DAU in India</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- METRICS -->
+<div class="section">
+  <div class="section-label"><span></span>Success Metrics</div>
+  <h2>What 12 Months Looks Like</h2>
+  <div class="metrics-grid">
+    <div class="metric-card"><div class="metric-name">Intent Accuracy</div><div class="metric-row"><span class="metric-label">Baseline</span><span class="metric-val metric-baseline">70%</span></div><div class="metric-row"><span class="metric-label">Target</span><span class="metric-val metric-target">92%</span></div><div class="metric-bar-wrap"><div class="metric-bar-fill" style="width:92%"></div></div></div>
+    <div class="metric-card"><div class="metric-name">Task Completion</div><div class="metric-row"><span class="metric-label">Baseline</span><span class="metric-val metric-baseline">45%</span></div><div class="metric-row"><span class="metric-label">Target</span><span class="metric-val metric-target">78%</span></div><div class="metric-bar-wrap"><div class="metric-bar-fill" style="width:78%"></div></div></div>
+    <div class="metric-card"><div class="metric-name">Daily Interactions</div><div class="metric-row"><span class="metric-label">Baseline</span><span class="metric-val metric-baseline">3.2/device</span></div><div class="metric-row"><span class="metric-label">Target</span><span class="metric-val metric-target">7.5/device</span></div><div class="metric-bar-wrap"><div class="metric-bar-fill" style="width:75%"></div></div></div>
+    <div class="metric-card"><div class="metric-name">Trust Score</div><div class="metric-row"><span class="metric-label">Verify rate (now)</span><span class="metric-val metric-baseline">65%</span></div><div class="metric-row"><span class="metric-label">Verify rate (target)</span><span class="metric-val metric-target">25%</span></div><div class="metric-bar-wrap"><div class="metric-bar-fill" style="width:60%"></div></div></div>
+    <div class="metric-card"><div class="metric-name">Tamil Speaker DAU</div><div class="metric-row"><span class="metric-label">Baseline</span><span class="metric-val metric-baseline">Near zero</span></div><div class="metric-row"><span class="metric-label">Target</span><span class="metric-val metric-target">2M users</span></div><div class="metric-bar-wrap"><div class="metric-bar-fill" style="width:100%"></div></div></div>
+    <div class="metric-card"><div class="metric-name">Grocery Reorders</div><div class="metric-row"><span class="metric-label">Baseline</span><span class="metric-val metric-baseline">0.8x/month</span></div><div class="metric-row"><span class="metric-label">Target</span><span class="metric-val metric-target">3.2x/month</span></div><div class="metric-bar-wrap"><div class="metric-bar-fill" style="width:80%"></div></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ROADMAP -->
+<div class="section">
+  <div class="section-label"><span></span>Roadmap</div>
+  <h2>3 Phases Over 12 Months</h2>
+  <div class="roadmap">
+    <div class="phase-card phase-1"><div class="phase-badge">Phase 1</div><div class="phase-title">Fix Trust Foundations</div><div class="phase-months">Month 1 to 3</div><ul class="phase-items"><li>Fix reminder state consistency</li><li>Ship failure transparency morning report</li><li>Ship uncertainty acknowledgment</li><li>Fix top 20 intent misclassification patterns</li><li>Fix timezone and basic knowledge gaps</li></ul><div class="phase-metric">Goal: Silent failure rate below 5%. Trust score from 35% to 55%.</div></div>
+    <div class="phase-card phase-2"><div class="phase-badge">Phase 2</div><div class="phase-title">Add Intelligence</div><div class="phase-months">Month 4 to 6</div><ul class="phase-items"><li>Ingredient decomposition for top 100 recipes</li><li>Smart time inference for reminders</li><li>Morning planning with structured schedules</li><li>Household memory for two person households</li><li>48 hour follow through for reminders</li></ul><div class="phase-metric">Goal: Task completion from 45% to 65%. Daily interactions up 40%.</div></div>
+    <div class="phase-card phase-3"><div class="phase-badge">Phase 3</div><div class="phase-title">India Expansion</div><div class="phase-months">Month 7 to 12</div><ul class="phase-items"><li>Tamil and Hindi full language support</li><li>Zero friction grocery restock flow</li><li>Earned personalisation from patterns</li><li>Family safety net for elderly users</li><li>Bengali, Telugu, Kannada support</li></ul><div class="phase-metric">Goal: Tamil DAU 2M. Grocery frequency 3x. Family safety net 500K accounts.</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PRESS RELEASE -->
+<div class="section">
+  <div class="section-label"><span></span>Working Backwards</div>
+  <h2>Amazon Press Release I Would Write Before Building</h2>
+  <div class="press-card">
+    <div class="pr-stamp">For Immediate Release</div>
+    <div class="press-date">Amazon HQ, Seattle</div>
+    <div class="press-headline">Amazon Launches Alexa Generative Productivity, The Voice Assistant That Finally Gets Things Done</div>
+    <div class="press-body">
+      <p>Amazon today announced the launch of Alexa Generative Productivity, a complete reimagining of Alexa's productivity capabilities powered by generative AI.</p>
+      <p>For the first time, Alexa understands the intent behind what you say, not just the words. Ask Alexa to add ingredients for paneer butter masala and it lists every ingredient and asks which ones you already have. Ask it to remind you before your doctor appointment and it sets the reminder two hours early without being asked. Ask it anything in Tamil and it responds in Tamil, no settings required.</p>
+      <p>Most importantly, when Alexa is not certain, it says so. This single change has driven a 40 percent increase in user trust scores in early testing. Alexa Generative Productivity is available today on all Echo devices in India, US, and UK, with Tamil and Hindi language support launching simultaneously in India.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 90 DAYS -->
+<div class="section">
+  <div class="section-label"><span></span>First 90 Days</div>
+  <h2>What I Would Do If Hired Tomorrow</h2>
+  <div class="days-grid">
+    <div class="day-row"><div class="day-badge day-1">Week 1 to 2</div><div class="day-content"><strong>Listen and map.</strong> Sit with every engineering team that owns a piece of productivity. Map every dependency. Find the hidden owners. Propose nothing yet.</div></div>
+    <div class="day-row"><div class="day-badge day-2">Week 3 to 4</div><div class="day-content"><strong>Customer research sprint.</strong> Organize 20 user interviews across three segments: daily users, users who stopped trusting Alexa, elderly users in India. Watch what they do, not what they say they want.</div></div>
+    <div class="day-row"><div class="day-badge day-3">Month 2</div><div class="day-content"><strong>Define the trust baseline.</strong> Work with data science to establish the first ever trust score metric. Measure current silent failure rate. This becomes the north star metric for the entire team.</div></div>
+    <div class="day-row"><div class="day-badge day-4">Month 3</div><div class="day-content"><strong>Ship one small thing.</strong> Pick the fastest win from Phase 1. Ship it. Show the team we can move. Build credibility before proposing the big bets.</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- UNFAIR ADVANTAGE -->
+<div class="section">
+  <div class="section-label"><span></span>Why Me</div>
+  <h2>My Unfair Advantage</h2>
+  <div class="advantage-grid">
+    <div class="advantage-row"><div class="advantage-left"><div class="advantage-icon">&#127757;</div><div>I live in the market Amazon needs to win</div></div><div class="advantage-right">I am not theorizing about Indian users. I am one. I tested Alexa in Tamil and found the song failure in 5 minutes. No PM in Seattle would find this.</div></div>
+    <div class="advantage-row"><div class="advantage-left"><div class="advantage-icon">&#128101;</div><div>I built a Group Order feature with shared session state</div></div><div class="advantage-right">Household memory is the same problem. Multiple users, shared context, coordinated intents. I have already shipped this at product level.</div></div>
+    <div class="advantage-row"><div class="advantage-left"><div class="advantage-icon">&#129302;</div><div>I built an AI chatbot with natural language understanding</div></div><div class="advantage-right">I have shipped the exact product thinking this role needs. I know where NLU fails, how users recover, and what the trust curve looks like after an AI mistake.</div></div>
+    <div class="advantage-row"><div class="advantage-left"><div class="advantage-icon">&#128241;</div><div>I understand Blinkit and Zepto behavior from the inside</div></div><div class="advantage-right">I use them. I understand the trained consumer behavior. I know why voice grocery in India is one consent moment away from 50 million new Amazon Fresh customers.</div></div>
+    <div class="advantage-row"><div class="advantage-left"><div class="advantage-icon">&#9889;</div><div>I built a working prototype in one day before applying</div></div><div class="advantage-right">Bias for action is not a buzzword for me. It is how I work. This document and prototype existed before anyone asked for them.</div></div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <h2>The One Thing I Would Tell Amazon</h2>
+  <p>Every voice assistant team is in a race to be smarter. More facts. Better conversation. Harder questions answered.</p>
+  <p>I am not running that race.</p>
+  <p>The users Amazon is losing are not leaving because Alexa is not smart enough. They are leaving because <strong>Alexa is not trustworthy enough.</strong> There is a difference. Smart impresses you once. Trustworthy keeps you forever.</p>
+  <p>I spent one day testing Alexa in India and found that a device owned by millions of Indian households plays Tamil songs when asked to speak Tamil. That is not a feature gap. That is a signal that the product was designed for someone else and shipped everywhere.</p>
+  <p><strong>The generative AI opportunity for Alexa is not to build smarter features on top of a broken foundation. It is to rebuild the foundation itself. Do that and the features build themselves.</strong></p>
+</div>
+
+</div>
+
+<script>
+const pShopping=[], pReminders=[];
+
+const DEMOS = {
+  ingredients: {
+    compare: "Would add 'paneer butter masala' as one item",
+    items: ["paneer","butter","tomatoes","cream","onion","garlic","ginger","garam masala","kasuri methi","fresh cream"],
+    response: "I found the recipe for paneer butter masala. Here are all the ingredients you will need:\n\nPaneer, butter, tomatoes, fresh cream, onion, garlic, ginger, garam masala, and kasuri methi.\n\nShall I add all of these to your shopping list, or do you already have some of them at home?"
+  },
+  reminder: {
+    compare: "Would set reminder at 3pm, the same time as appointment",
+    reminder: { text: "Call doctor before appointment", time: "Sunday 1:00 PM (2 hours before)" },
+    response: "Got it! Since your doctor appointment is at 3pm on Sunday, I have set your reminder for 1:00 PM Sunday instead, giving you 2 hours to call before you need to leave.\n\nShall I also add a reminder on Saturday evening so you have the doctor number ready?"
+  },
+  morning: {
+    compare: "Would just ask 'what time?' with no actual planning",
+    reminders: [
+      { text: "Wake up and freshen up", time: "8:30 AM" },
+      { text: "Breakfast", time: "9:00 AM" },
+      { text: "Interview prep review", time: "9:45 AM" },
+      { text: "Get ready and leave", time: "10:30 AM" }
+    ],
+    response: "Since your interview is at 11am, here is a morning plan that gives you enough time:\n\n8:30 AM - Wake up and freshen up\n9:00 AM - Breakfast\n9:45 AM - Interview prep review\n10:30 AM - Get ready and leave\n\nI have added reminders for each of these. Want me to adjust any timing?"
+  },
+  calendar: {
+    compare: "Would show partial or incorrect reminder list",
+    response: "Here is your schedule for today:\n\n9:00 AM - Stand-up meeting\n11:00 AM - Interview prep\n3:00 PM - Doctor appointment\n\nYou have a busy afternoon. Want me to set a prep reminder 30 minutes before your doctor appointment?"
+  },
+  default: {
+    response: "I understand what you are asking. As a generative AI assistant, I can handle multi-step requests, remember context from our conversation, and reason about your intent rather than just matching keywords.\n\nTry one of the suggested prompts to see a direct before vs after comparison with the current Alexa."
+  }
+};
+
+function pRender(){
+  document.getElementById('p-sl').innerHTML = pShopping.length
+    ? pShopping.map((i,x) => `<div class="psb-item" onclick="pToggle(${x})" style="cursor:pointer"><div class="psb-dot"></div><span style="text-decoration:${i.done?'line-through':''};color:${i.done?'var(--gray-400)':'inherit'}">${i.name}</span></div>`).join('')
+    : '<div class="psb-empty">Nothing yet</div>';
+  document.getElementById('p-rl').innerHTML = pReminders.length
+    ? pReminders.map(r => `<div class="psb-item"><div><div>${r.text}</div><div class="psb-time">${r.time}</div></div></div>`).join('')
+    : '<div class="psb-empty">No reminders</div>';
+}
+
+function pToggle(i){ pShopping[i].done=!pShopping[i].done; pRender(); }
+
+function pMatch(text){
+  const t = text.toLowerCase();
+  if(t.includes('ingredient') || t.includes('paneer') || t.includes('recipe') || t.includes('masala')) return 'ingredients';
+  if(t.includes('doctor') || t.includes('remind') || t.includes('appointment') || t.includes('before')) return 'reminder';
+  if(t.includes('morning') || t.includes('plan') || t.includes('interview')) return 'morning';
+  if(t.includes('calendar') || t.includes('schedule') || t.includes('today') || t.includes('what') && t.includes('on')) return 'calendar';
+  return 'default';
+}
+
+function pAddMsg(role, content, compare){
+  const msgs = document.getElementById('p-msgs');
+  const w = msgs.querySelector('.proto-welcome'); if(w) w.remove();
+  const d = document.createElement('div');
+  d.className = `pmsg ${role}`;
+  let top = '';
+  if(compare) top = `<div class="pcmp-old">Old Alexa: ${compare}</div><br><div class="pcmp-new">Gen AI Alexa</div><br>`;
+  const txt = content.replace(/\n/g,'<br>');
+  d.innerHTML = `<div class="pavatar">${role==='user'?'SU':'A'}</div><div>${top}<div class="pbubble">${txt}</div></div>`;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function pAddTyping(){
+  const msgs = document.getElementById('p-msgs');
+  const d = document.createElement('div'); d.className='pmsg bot'; d.id='p-typing';
+  d.innerHTML = `<div class="pavatar">A</div><div class="pbubble"><div class="ptyping"><span></span><span></span><span></span></div></div>`;
+  msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+}
+
+function pSend(){
+  const inp = document.getElementById('p-inp');
+  const text = inp.value.trim(); if(!text) return;
+  inp.value = ''; inp.style.height = '34px';
+  pAddMsg('user', text);
+  pAddTyping();
+  const key = pMatch(text);
+  const demo = DEMOS[key];
+  setTimeout(() => {
+    document.getElementById('p-typing')?.remove();
+    if(key === 'ingredients'){
+      demo.items.forEach(n => { if(!pShopping.find(s=>s.name===n)) pShopping.push({name:n,done:false}); });
+      pRender();
+    }
+    if(key === 'reminder'){
+      pReminders.push(demo.reminder);
+      pRender();
+    }
+    if(key === 'morning'){
+      demo.reminders.forEach(r => pReminders.push(r));
+      pRender();
+    }
+    pAddMsg('bot', demo.response, demo.compare);
+  }, 1200);
+}
+
+function pKey(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); pSend(); } }
+function pResize(el){ el.style.height='34px'; el.style.height=Math.min(el.scrollHeight,80)+'px'; }
+function pUse(el){ document.getElementById('p-inp').value=el.textContent; pSend(); }
+pRender();
+</script>
+</body>
+</html>
